@@ -1,0 +1,391 @@
+<div id="startrail-ui-mockup">
+  <style>
+    #startrail-ui-mockup {
+      color-scheme: light dark;
+      --st-bg: light-dark(#f5f3f0, #181719);
+      --st-surface: light-dark(#fffefd, #242225);
+      --st-surface-2: light-dark(#f8f6f4, #2c292d);
+      --st-text: light-dark(#29252d, #f5f1f6);
+      --st-muted: light-dark(#79737e, #bbb4c0);
+      --st-border: light-dark(#ebe7ec, #3a363d);
+      --st-primary: light-dark(#7658d4, #c4adff);
+      --st-primary-ink: light-dark(#fff, #241b38);
+      --st-lilac: light-dark(#eee8ff, #342c45);
+      --st-coral: light-dark(#e28c80, #f3a99f);
+      --st-coral-soft: light-dark(#fff0ec, #422d2d);
+      --st-green: light-dark(#39816a, #8bd0b4);
+      --st-green-soft: light-dark(#e8f4ee, #263d35);
+      --st-amber: light-dark(#b97732, #f0b86f);
+      --st-amber-soft: light-dark(#fff3e2, #443522);
+      --st-series-1: light-dark(#8060df, #c1a9ff);
+      --st-series-2: light-dark(#e28c80, #f1a89c);
+      --st-series-3: light-dark(#72a895, #8bd0b4);
+      color: var(--st-text);
+      font-family: Inter, "SF Pro Display", "Segoe UI", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+    }
+
+    #startrail-ui-mockup * { box-sizing: border-box; }
+    #startrail-ui-mockup .showcase-tabs { margin: 0 0 16px; }
+    #startrail-ui-mockup .showcase-stage { display: grid; justify-items: center; }
+    #startrail-ui-mockup .showcase-stage[hidden] { display: none; }
+    #startrail-ui-mockup .device {
+      width: min(100%, 390px);
+      padding: 7px;
+      border-radius: 34px;
+      background: light-dark(#333039, #080809);
+      box-shadow: 0 24px 60px color-mix(in srgb, var(--st-text) 14%, transparent), 0 4px 12px color-mix(in srgb, var(--st-text) 8%, transparent);
+    }
+    #startrail-ui-mockup .device-screen {
+      overflow: hidden;
+      min-height: 770px;
+      border-radius: 28px;
+      background: var(--st-bg);
+      color: var(--st-text);
+      position: relative;
+    }
+    #startrail-ui-mockup .statusline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 18px 3px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+    #startrail-ui-mockup .status-icons { display: flex; align-items: center; gap: 5px; }
+    #startrail-ui-mockup i[data-lucide] { display: inline-flex; width: 16px; height: 16px; align-items: center; justify-content: center; }
+    #startrail-ui-mockup .status-icons i[data-lucide] { width: 13px; height: 13px; }
+    #startrail-ui-mockup .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px 13px;
+    }
+    #startrail-ui-mockup .brand { display: flex; align-items: center; gap: 8px; }
+    #startrail-ui-mockup .brand-mark {
+      width: 31px; height: 31px; display: grid; place-items: center;
+      border-radius: 11px; background: var(--st-primary); color: var(--st-primary-ink);
+    }
+    #startrail-ui-mockup .brand-mark i[data-lucide] { width: 17px; height: 17px; }
+    #startrail-ui-mockup .brand-name { font-size: 15px; font-weight: 650; letter-spacing: .015em; }
+    #startrail-ui-mockup .brand-sub { margin-top: 1px; color: var(--st-muted); font-size: 9px; letter-spacing: .13em; }
+    #startrail-ui-mockup .avatar, #startrail-ui-mockup .icon-button {
+      display: grid; place-items: center; flex: 0 0 auto;
+      width: 35px; height: 35px; border-radius: 50%;
+      border: 1px solid var(--st-border); background: var(--st-surface); color: var(--st-text);
+    }
+    #startrail-ui-mockup .avatar { border: 0; background: var(--st-lilac); color: var(--st-primary); font-size: 12px; font-weight: 650; }
+    #startrail-ui-mockup .icon-button i[data-lucide] { width: 17px; height: 17px; }
+    #startrail-ui-mockup .screen-content { padding: 7px 18px 90px; }
+    #startrail-ui-mockup .eyebrow { color: var(--st-muted); font-size: 10px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
+    #startrail-ui-mockup h2, #startrail-ui-mockup h3, #startrail-ui-mockup p { margin: 0; }
+    #startrail-ui-mockup .greeting { margin-top: 5px; font-size: 24px; font-weight: 650; letter-spacing: -.035em; }
+    #startrail-ui-mockup .subline { margin-top: 4px; color: var(--st-muted); font-size: 12px; }
+    #startrail-ui-mockup .hero-event {
+      position: relative; overflow: hidden; margin-top: 18px; padding: 17px 17px 15px;
+      min-height: 184px; border-radius: 23px;
+      background: linear-gradient(122deg, var(--st-lilac) 0%, var(--st-coral-soft) 100%);
+    }
+    #startrail-ui-mockup .hero-event::after {
+      content: ""; position: absolute; width: 148px; height: 148px; right: -40px; top: 25px;
+      border-radius: 50%; background: color-mix(in srgb, var(--st-primary) 12%, transparent);
+    }
+    #startrail-ui-mockup .hero-orbit { position: absolute; z-index: 1; right: 16px; top: 46px; color: var(--st-primary); opacity: .9; }
+    #startrail-ui-mockup .hero-orbit i[data-lucide] { width: 45px; height: 45px; }
+    #startrail-ui-mockup .hero-top, #startrail-ui-mockup .hero-meta, #startrail-ui-mockup .section-heading,
+    #startrail-ui-mockup .row-between, #startrail-ui-mockup .schedule-row, #startrail-ui-mockup .budget-head,
+    #startrail-ui-mockup .expense-row, #startrail-ui-mockup .target-row { display: flex; align-items: center; justify-content: space-between; }
+    #startrail-ui-mockup .hero-top { position: relative; z-index: 2; }
+    #startrail-ui-mockup .hero-label { color: var(--st-muted); font-size: 10px; font-weight: 650; letter-spacing: .08em; }
+    #startrail-ui-mockup .countdown {
+      padding: 6px 9px; border-radius: 999px; background: color-mix(in srgb, var(--st-surface) 68%, transparent);
+      color: var(--st-primary); font-size: 10px; font-weight: 650;
+    }
+    #startrail-ui-mockup .hero-copy { position: relative; z-index: 2; margin-top: 18px; max-width: 225px; }
+    #startrail-ui-mockup .hero-overline { color: var(--st-primary); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    #startrail-ui-mockup .hero-title { margin-top: 5px !important; font-size: 23px; font-weight: 700; letter-spacing: -.035em; }
+    #startrail-ui-mockup .hero-location { margin-top: 6px !important; color: var(--st-muted); font-size: 11px; }
+    #startrail-ui-mockup .hero-meta { justify-content: flex-start; gap: 13px; margin-top: 14px; color: var(--st-text); font-size: 11px; font-weight: 600; }
+    #startrail-ui-mockup .hero-meta span, #startrail-ui-mockup .inline-icon { display: inline-flex; align-items: center; gap: 5px; }
+    #startrail-ui-mockup .hero-meta i[data-lucide], #startrail-ui-mockup .inline-icon i[data-lucide] { width: 13px; height: 13px; }
+    #startrail-ui-mockup .section-heading { margin: 20px 0 10px; }
+    #startrail-ui-mockup .section-heading h3 { font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
+    #startrail-ui-mockup .text-link { color: var(--st-primary); font-size: 11px; font-weight: 600; }
+    #startrail-ui-mockup .timeline { display: grid; gap: 9px; }
+    #startrail-ui-mockup .timeline-item {
+      display: grid; grid-template-columns: 45px minmax(0,1fr) 28px; align-items: center; gap: 10px;
+      padding: 11px 12px; border-radius: 16px; background: var(--st-surface);
+    }
+    #startrail-ui-mockup .date-tile { display: grid; place-items: center; align-content: center; min-height: 48px; border-radius: 12px; background: var(--st-surface-2); }
+    #startrail-ui-mockup .date-tile strong { font-size: 16px; line-height: 1; }
+    #startrail-ui-mockup .date-tile small { margin-top: 4px; color: var(--st-muted); font-size: 9px; }
+    #startrail-ui-mockup .event-type { color: var(--st-coral); font-size: 9px; font-weight: 650; letter-spacing: .04em; }
+    #startrail-ui-mockup .timeline-title { margin-top: 3px; font-size: 11px; font-weight: 650; }
+    #startrail-ui-mockup .timeline-sub { margin-top: 3px; color: var(--st-muted); font-size: 10px; }
+    #startrail-ui-mockup .tiny-icon { color: var(--st-muted); }
+    #startrail-ui-mockup .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 15px; }
+    #startrail-ui-mockup .quick-action { display: flex; align-items: center; gap: 9px; padding: 12px; border-radius: 15px; background: var(--st-surface); }
+    #startrail-ui-mockup .quick-action .q-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 11px; background: var(--st-lilac); color: var(--st-primary); }
+    #startrail-ui-mockup .quick-action:last-child .q-icon { background: var(--st-coral-soft); color: var(--st-coral); }
+    #startrail-ui-mockup .quick-action i[data-lucide] { width: 16px; height: 16px; }
+    #startrail-ui-mockup .quick-action strong { display: block; font-size: 10px; font-weight: 650; }
+    #startrail-ui-mockup .quick-action small { display: block; margin-top: 3px; color: var(--st-muted); font-size: 9px; }
+    #startrail-ui-mockup .bottom-nav {
+      position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 10px 8px 12px; border-top: 1px solid var(--st-border); background: var(--st-surface);
+    }
+    #startrail-ui-mockup .nav-item { display: grid; justify-items: center; gap: 4px; color: var(--st-muted); font-size: 9px; font-weight: 550; }
+    #startrail-ui-mockup .nav-item i[data-lucide] { width: 18px; height: 18px; }
+    #startrail-ui-mockup .nav-item.active { color: var(--st-primary); }
+    #startrail-ui-mockup .nav-item.add .add-circle { display: grid; place-items: center; width: 29px; height: 29px; margin-top: -5px; border-radius: 11px; background: var(--st-primary); color: var(--st-primary-ink); }
+    #startrail-ui-mockup .nav-item.add i[data-lucide] { width: 16px; height: 16px; }
+
+    #startrail-ui-mockup .detail-top, #startrail-ui-mockup .report-top, #startrail-ui-mockup .ai-top { display: flex; align-items: center; justify-content: space-between; }
+    #startrail-ui-mockup .detail-top { margin: 5px 0 17px; }
+    #startrail-ui-mockup .screen-title { font-size: 18px; font-weight: 680; letter-spacing: -.025em; }
+    #startrail-ui-mockup .backline { display: flex; align-items: center; gap: 12px; }
+    #startrail-ui-mockup .detail-hero { padding: 18px; border-radius: 21px; background: linear-gradient(132deg, var(--st-lilac), var(--st-coral-soft)); }
+    #startrail-ui-mockup .event-chip, #startrail-ui-mockup .soft-chip, #startrail-ui-mockup .status-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 999px;
+      background: var(--st-surface); color: var(--st-primary); font-size: 9px; font-weight: 650;
+    }
+    #startrail-ui-mockup .event-chip i[data-lucide] { width: 12px; height: 12px; }
+    #startrail-ui-mockup .detail-artist { margin-top: 13px; color: var(--st-primary); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    #startrail-ui-mockup .detail-name { margin-top: 4px !important; font-size: 22px; font-weight: 700; letter-spacing: -.035em; }
+    #startrail-ui-mockup .detail-tags { display: flex; gap: 6px; margin-top: 10px; }
+    #startrail-ui-mockup .soft-chip { background: color-mix(in srgb, var(--st-surface) 70%, transparent); color: var(--st-muted); }
+    #startrail-ui-mockup .detail-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
+    #startrail-ui-mockup .fact { padding: 12px; border-radius: 15px; background: var(--st-surface); }
+    #startrail-ui-mockup .fact-label { color: var(--st-muted); font-size: 9px; }
+    #startrail-ui-mockup .fact-value { margin-top: 6px; font-size: 11px; font-weight: 650; }
+    #startrail-ui-mockup .status-chip { background: var(--st-amber-soft); color: var(--st-amber); }
+    #startrail-ui-mockup .schedule-list { display: grid; gap: 0; }
+    #startrail-ui-mockup .schedule-row { justify-content: flex-start; gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--st-border); }
+    #startrail-ui-mockup .schedule-mark { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 12px; background: var(--st-lilac); color: var(--st-primary); }
+    #startrail-ui-mockup .schedule-row:first-child .schedule-mark { background: var(--st-amber-soft); color: var(--st-amber); }
+    #startrail-ui-mockup .schedule-mark i[data-lucide] { width: 16px; height: 16px; }
+    #startrail-ui-mockup .schedule-copy { min-width: 0; flex: 1; }
+    #startrail-ui-mockup .schedule-name { font-size: 11px; font-weight: 650; }
+    #startrail-ui-mockup .schedule-date { margin-top: 3px; color: var(--st-muted); font-size: 10px; }
+    #startrail-ui-mockup .reminder-note { display: flex; align-items: center; gap: 6px; margin-top: 11px; padding: 10px 11px; border-radius: 13px; background: var(--st-green-soft); color: var(--st-green); font-size: 10px; font-weight: 600; }
+    #startrail-ui-mockup .reminder-note i[data-lucide] { width: 14px; height: 14px; }
+    #startrail-ui-mockup .related-target { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 15px; background: var(--st-surface); }
+    #startrail-ui-mockup .target-main { display: flex; align-items: center; gap: 9px; }
+    #startrail-ui-mockup .target-badge { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--st-coral-soft); color: var(--st-coral); font-size: 11px; font-weight: 700; }
+    #startrail-ui-mockup .target-main strong { display: block; font-size: 11px; }
+    #startrail-ui-mockup .target-main small { display: block; margin-top: 3px; color: var(--st-muted); font-size: 9px; }
+
+    #startrail-ui-mockup .report-top { margin: 6px 0 17px; }
+    #startrail-ui-mockup .period-select { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--st-border); border-radius: 11px; background: var(--st-surface); color: var(--st-text); font-size: 10px; font-weight: 600; }
+    #startrail-ui-mockup .period-select i[data-lucide] { width: 13px; height: 13px; color: var(--st-muted); }
+    #startrail-ui-mockup .spend-summary { padding: 17px; border-radius: 20px; background: var(--st-surface); }
+    #startrail-ui-mockup .spend-total-label { color: var(--st-muted); font-size: 10px; font-weight: 550; }
+    #startrail-ui-mockup .spend-total { margin-top: 5px; font-size: 29px; font-weight: 700; letter-spacing: -.04em; }
+    #startrail-ui-mockup .spend-total small { margin-left: 4px; color: var(--st-muted); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+    #startrail-ui-mockup .budget-head { margin-top: 15px; font-size: 10px; }
+    #startrail-ui-mockup .budget-head span { color: var(--st-muted); }
+    #startrail-ui-mockup .budget-track { height: 7px; margin-top: 8px; overflow: hidden; border-radius: 999px; background: var(--st-surface-2); }
+    #startrail-ui-mockup .budget-fill { width: 70.5%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--st-series-1), var(--st-coral)); }
+    #startrail-ui-mockup .budget-foot { margin-top: 7px; color: var(--st-muted); font-size: 9px; }
+    #startrail-ui-mockup .category-list { display: grid; gap: 12px; padding: 2px 0; }
+    #startrail-ui-mockup .category-line { display: grid; grid-template-columns: 11px minmax(0,1fr) auto; align-items: center; gap: 8px; }
+    #startrail-ui-mockup .series-dot { width: 8px; height: 8px; border-radius: 50%; }
+    #startrail-ui-mockup .series-ticket { background: var(--st-series-1); }
+    #startrail-ui-mockup .series-goods { background: var(--st-series-2); }
+    #startrail-ui-mockup .series-travel { background: var(--st-series-3); }
+    #startrail-ui-mockup .category-name { font-size: 10px; font-weight: 600; }
+    #startrail-ui-mockup .category-amount { font-size: 10px; font-weight: 650; }
+    #startrail-ui-mockup .category-share { margin-left: 6px; color: var(--st-muted); font-size: 9px; font-weight: 500; }
+    #startrail-ui-mockup .expense-list { display: grid; gap: 0; }
+    #startrail-ui-mockup .expense-row { gap: 9px; padding: 11px 0; border-bottom: 1px solid var(--st-border); }
+    #startrail-ui-mockup .expense-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--st-surface); color: var(--st-primary); }
+    #startrail-ui-mockup .expense-icon.coral { background: var(--st-coral-soft); color: var(--st-coral); }
+    #startrail-ui-mockup .expense-icon.green { background: var(--st-green-soft); color: var(--st-green); }
+    #startrail-ui-mockup .expense-icon i[data-lucide] { width: 15px; height: 15px; }
+    #startrail-ui-mockup .expense-copy { flex: 1; min-width: 0; }
+    #startrail-ui-mockup .expense-copy strong { display: block; font-size: 10px; font-weight: 650; }
+    #startrail-ui-mockup .expense-copy small { display: block; margin-top: 3px; color: var(--st-muted); font-size: 9px; }
+    #startrail-ui-mockup .expense-value { text-align: right; font-size: 10px; font-weight: 650; white-space: nowrap; }
+    #startrail-ui-mockup .expense-value small { display: block; margin-top: 3px; color: var(--st-muted); font-size: 9px; font-weight: 500; }
+
+    #startrail-ui-mockup .ai-top { margin: 5px 0 16px; }
+    #startrail-ui-mockup .ai-status { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; color: var(--st-green); font-size: 9px; font-weight: 600; }
+    #startrail-ui-mockup .ai-status .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--st-green); }
+    #startrail-ui-mockup .ai-intro { padding: 14px; border-radius: 17px; background: linear-gradient(130deg, var(--st-lilac), var(--st-coral-soft)); }
+    #startrail-ui-mockup .ai-intro-head { display: flex; align-items: center; gap: 8px; }
+    #startrail-ui-mockup .ai-spark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--st-surface); color: var(--st-primary); }
+    #startrail-ui-mockup .ai-spark i[data-lucide] { width: 16px; height: 16px; }
+    #startrail-ui-mockup .ai-intro strong { font-size: 11px; font-weight: 650; }
+    #startrail-ui-mockup .ai-intro p { margin-top: 7px; color: var(--st-muted); font-size: 10px; line-height: 1.45; }
+    #startrail-ui-mockup .chat-label { margin: 18px 0 9px; color: var(--st-muted); font-size: 9px; font-weight: 600; letter-spacing: .06em; }
+    #startrail-ui-mockup .chat-user { width: fit-content; max-width: 88%; margin-left: auto; padding: 11px 13px; border-radius: 16px 16px 5px 16px; background: var(--st-primary); color: var(--st-primary-ink); font-size: 11px; line-height: 1.5; }
+    #startrail-ui-mockup .chat-assistant { margin-top: 11px; padding: 13px; border-radius: 6px 17px 17px 17px; background: var(--st-surface); }
+    #startrail-ui-mockup .answer-label { display: flex; align-items: center; gap: 6px; color: var(--st-primary); font-size: 9px; font-weight: 650; }
+    #startrail-ui-mockup .answer-label i[data-lucide] { width: 13px; height: 13px; }
+    #startrail-ui-mockup .answer-title { margin-top: 10px !important; font-size: 13px; font-weight: 680; }
+    #startrail-ui-mockup .answer-body { margin-top: 5px !important; color: var(--st-muted); font-size: 10px; line-height: 1.55; }
+    #startrail-ui-mockup .source-record { display: flex; align-items: center; gap: 8px; margin-top: 11px; padding: 9px; border-radius: 12px; background: var(--st-surface-2); }
+    #startrail-ui-mockup .source-record i[data-lucide] { width: 14px; height: 14px; color: var(--st-primary); }
+    #startrail-ui-mockup .source-record strong { display: block; font-size: 9px; }
+    #startrail-ui-mockup .source-record small { display: block; margin-top: 2px; color: var(--st-muted); font-size: 8px; }
+    #startrail-ui-mockup .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
+    #startrail-ui-mockup .suggestion { padding: 7px 9px; border: 1px solid var(--st-border); border-radius: 999px; background: var(--st-surface); color: var(--st-muted); font-size: 9px; }
+    #startrail-ui-mockup .composer { display: flex; align-items: center; gap: 8px; margin-top: 15px; padding: 8px 9px 8px 12px; border: 1px solid var(--st-border); border-radius: 15px; background: var(--st-surface); }
+    #startrail-ui-mockup .composer > span:not(.send-button) { flex: 1; color: var(--st-muted); font-size: 10px; }
+    #startrail-ui-mockup .send-button { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 10px; background: var(--st-primary); color: var(--st-primary-ink); }
+    #startrail-ui-mockup .send-button i[data-lucide] { width: 14px; height: 14px; }
+
+    @media (max-width: 380px) {
+      #startrail-ui-mockup .screen-content { padding-right: 14px; padding-left: 14px; }
+      #startrail-ui-mockup .device { padding: 5px; border-radius: 29px; }
+      #startrail-ui-mockup .device-screen { border-radius: 25px; }
+      #startrail-ui-mockup .hero-title { font-size: 21px; }
+    }
+  </style>
+
+  <nav class="nav nav-pills showcase-tabs" role="tablist" aria-label="星跡介面畫面" data-previous-label="上一個畫面" data-next-label="下一個畫面">
+    <button class="nav-link active" id="star-home-tab" type="button" role="tab" aria-controls="star-home-panel" aria-selected="true">首頁</button>
+    <button class="nav-link" id="star-event-tab" type="button" role="tab" aria-controls="star-event-panel" aria-selected="false">活動詳情</button>
+    <button class="nav-link" id="star-spend-tab" type="button" role="tab" aria-controls="star-spend-panel" aria-selected="false">支出分析</button>
+    <button class="nav-link" id="star-ai-tab" type="button" role="tab" aria-controls="star-ai-panel" aria-selected="false">AI 助理</button>
+  </nav>
+
+  <section class="showcase-stage" id="star-home-panel" role="tabpanel" aria-labelledby="star-home-tab">
+    <div class="device" aria-label="星跡首頁手機介面">
+      <div class="device-screen">
+        <div class="statusline"><span>9:41</span><span class="status-icons"><i data-lucide="signal" aria-hidden="true"></i><i data-lucide="wifi" aria-hidden="true"></i><i data-lucide="battery-full" aria-hidden="true"></i></span></div>
+        <header class="app-header">
+          <div class="brand"><span class="brand-mark"><i data-lucide="sparkles" aria-hidden="true"></i></span><div><div class="brand-name">星跡</div><div class="brand-sub">STAR JOURNAL</div></div></div>
+          <span class="avatar" aria-label="個人帳號">星</span>
+        </header>
+        <main class="screen-content">
+          <p class="eyebrow">FRIDAY · 11.27.2026</p>
+          <h2 class="greeting">嗨，星友</h2>
+          <p class="subline">把喜歡的每一刻，好好收藏。</p>
+          <section class="hero-event" aria-label="下一場活動">
+            <div class="hero-top"><span class="hero-label">下一場活動</span><span class="countdown">23 天後</span></div>
+            <span class="hero-orbit"><i data-lucide="sparkles" aria-hidden="true"></i></span>
+            <div class="hero-copy"><p class="hero-overline">NOVA · TOUR 2026</p><h3 class="hero-title">台北場</h3><p class="hero-location">台北流行音樂中心</p><div class="hero-meta"><span><i data-lucide="calendar-days" aria-hidden="true"></i>12.20</span><span><i data-lucide="clock-3" aria-hidden="true"></i>19:30</span></div></div>
+          </section>
+          <div class="section-heading"><h3>近期行程</h3><span class="text-link">查看全部　›</span></div>
+          <div class="timeline">
+            <div class="timeline-item"><div class="date-tile"><strong>28</strong><small>11月</small></div><div><p class="event-type">明日售票</p><p class="timeline-title">NOVA 台北場開賣</p><p class="timeline-sub">12:00　提醒已設定</p></div><i class="tiny-icon" data-lucide="chevron-right" aria-hidden="true"></i></div>
+            <div class="timeline-item"><div class="date-tile"><strong>20</strong><small>12月</small></div><div><p class="event-type">演唱會</p><p class="timeline-title">NOVA TOUR · 台北</p><p class="timeline-sub">19:30　台北流行音樂中心</p></div><i class="tiny-icon" data-lucide="chevron-right" aria-hidden="true"></i></div>
+          </div>
+          <div class="quick-actions">
+            <div class="quick-action"><span class="q-icon"><i data-lucide="calendar-plus" aria-hidden="true"></i></span><span><strong>新增活動</strong><small>安排下一場相遇</small></span></div>
+            <div class="quick-action"><span class="q-icon"><i data-lucide="receipt" aria-hidden="true"></i></span><span><strong>快速記帳</strong><small>記下今天的喜歡</small></span></div>
+          </div>
+        </main>
+        <nav class="bottom-nav" aria-label="主要導覽">
+          <span class="nav-item active"><i data-lucide="house" aria-hidden="true"></i><span>首頁</span></span>
+          <span class="nav-item"><i data-lucide="calendar-days" aria-hidden="true"></i><span>行程</span></span>
+          <span class="nav-item add"><span class="add-circle"><i data-lucide="plus" aria-hidden="true"></i></span><span>新增</span></span>
+          <span class="nav-item"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i><span>統計</span></span>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase-stage" id="star-event-panel" role="tabpanel" aria-labelledby="star-event-tab" hidden>
+    <div class="device" aria-label="活動詳情手機介面">
+      <div class="device-screen">
+        <div class="statusline"><span>9:41</span><span class="status-icons"><i data-lucide="signal" aria-hidden="true"></i><i data-lucide="wifi" aria-hidden="true"></i><i data-lucide="battery-full" aria-hidden="true"></i></span></div>
+        <header class="app-header"><span class="icon-button" aria-label="返回"><i data-lucide="arrow-left" aria-hidden="true"></i></span><span class="screen-title">活動詳情</span><span class="icon-button" aria-label="更多選項"><i data-lucide="ellipsis" aria-hidden="true"></i></span></header>
+        <main class="screen-content">
+          <section class="detail-hero">
+            <span class="event-chip"><i data-lucide="music-2" aria-hidden="true"></i>演唱會</span>
+            <p class="detail-artist">NOVA · TOUR 2026</p>
+            <h2 class="detail-name">台北場</h2>
+            <div class="detail-tags"><span class="soft-chip">#年度必看</span><span class="soft-chip">#NOVA</span></div>
+          </section>
+          <div class="detail-facts">
+            <div class="fact"><p class="fact-label">活動日期</p><p class="fact-value">12 月 20 日 · 19:30</p></div>
+            <div class="fact"><p class="fact-label">參與狀態</p><p class="fact-value"><span class="status-chip">待購票</span></p></div>
+            <div class="fact"><p class="fact-label">活動地點</p><p class="fact-value">台北流行音樂中心</p></div>
+            <div class="fact"><p class="fact-label">追蹤對象</p><p class="fact-value">NOVA</p></div>
+          </div>
+          <div class="section-heading"><h3>重要時程</h3><span class="text-link">＋ 新增</span></div>
+          <div class="schedule-list">
+            <div class="schedule-row"><span class="schedule-mark"><i data-lucide="ticket" aria-hidden="true"></i></span><span class="schedule-copy"><span class="schedule-name">正式售票</span><span class="schedule-date">11 月 28 日（六）12:00</span></span><span class="icon-button" aria-label="提醒已開啟"><i data-lucide="bell-ring" aria-hidden="true"></i></span></div>
+            <div class="schedule-row"><span class="schedule-mark"><i data-lucide="calendar-check-2" aria-hidden="true"></i></span><span class="schedule-copy"><span class="schedule-name">演出開始</span><span class="schedule-date">12 月 20 日（日）19:30</span></span><span class="icon-button" aria-label="提醒已開啟"><i data-lucide="bell-ring" aria-hidden="true"></i></span></div>
+          </div>
+          <div class="reminder-note"><i data-lucide="bell" aria-hidden="true"></i><span>售票前 1 小時推播提醒已設定</span></div>
+          <div class="section-heading"><h3>追蹤對象</h3><span class="text-link">編輯</span></div>
+          <div class="related-target"><span class="target-main"><span class="target-badge">N</span><span><strong>NOVA</strong><small>團體 · 追蹤中</small></span></span><i class="tiny-icon" data-lucide="chevron-right" aria-hidden="true"></i></div>
+        </main>
+        <nav class="bottom-nav" aria-label="主要導覽">
+          <span class="nav-item"><i data-lucide="house" aria-hidden="true"></i><span>首頁</span></span>
+          <span class="nav-item active"><i data-lucide="calendar-days" aria-hidden="true"></i><span>行程</span></span>
+          <span class="nav-item add"><span class="add-circle"><i data-lucide="plus" aria-hidden="true"></i></span><span>新增</span></span>
+          <span class="nav-item"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i><span>統計</span></span>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase-stage" id="star-spend-panel" role="tabpanel" aria-labelledby="star-spend-tab" hidden>
+    <div class="device" aria-label="支出分析手機介面">
+      <div class="device-screen">
+        <div class="statusline"><span>9:41</span><span class="status-icons"><i data-lucide="signal" aria-hidden="true"></i><i data-lucide="wifi" aria-hidden="true"></i><i data-lucide="battery-full" aria-hidden="true"></i></span></div>
+        <header class="app-header"><div class="brand"><span class="brand-mark"><i data-lucide="sparkles" aria-hidden="true"></i></span><div><div class="brand-name">星跡</div><div class="brand-sub">STAR JOURNAL</div></div></div><span class="icon-button" aria-label="匯出"><i data-lucide="download" aria-hidden="true"></i></span></header>
+        <main class="screen-content">
+          <div class="report-top"><div><p class="eyebrow">SPENDING OVERVIEW</p><h2 class="greeting" style="font-size:22px">支出分析</h2></div><span class="period-select">2026 年 11 月 <i data-lucide="chevron-down" aria-hidden="true"></i></span></div>
+          <section class="spend-summary" aria-label="本月預算使用狀況">
+            <p class="spend-total-label">本月追星支出</p><p class="spend-total">NT$ 8,460</p>
+            <div class="budget-head"><strong>月預算使用</strong><span>NT$ 8,460 / 12,000</span></div>
+            <div class="budget-track" role="progressbar" aria-label="月預算使用 70.5%" aria-valuenow="70.5" aria-valuemin="0" aria-valuemax="100"><div class="budget-fill"></div></div>
+            <p class="budget-foot">還有 NT$ 3,540 可使用</p>
+          </section>
+          <div class="section-heading"><h3>支出類別</h3><span class="text-link">查看報表　›</span></div>
+          <div class="category-list" aria-label="依支出類別的金額分布">
+            <div class="category-line"><span class="series-dot series-ticket"></span><span class="category-name">門票</span><span class="category-amount">NT$ 5,280 <span class="category-share">62%</span></span></div>
+            <div class="category-line"><span class="series-dot series-goods"></span><span class="category-name">周邊與專輯</span><span class="category-amount">NT$ 2,360 <span class="category-share">28%</span></span></div>
+            <div class="category-line"><span class="series-dot series-travel"></span><span class="category-name">交通與住宿</span><span class="category-amount">NT$ 820 <span class="category-share">10%</span></span></div>
+          </div>
+          <div class="section-heading"><h3>最近紀錄</h3><span class="text-link">全部明細　›</span></div>
+          <div class="expense-list">
+            <div class="expense-row"><span class="expense-icon"><i data-lucide="ticket" aria-hidden="true"></i></span><span class="expense-copy"><strong>NOVA 台北場門票</strong><small>11 月 23 日 · NOVA</small></span><span class="expense-value">− NT$ 5,280<small>門票</small></span></div>
+            <div class="expense-row"><span class="expense-icon coral"><i data-lucide="shopping-bag" aria-hidden="true"></i></span><span class="expense-copy"><strong>官方周邊</strong><small>11 月 20 日 · 韓元 KRW 31,000</small></span><span class="expense-value">− NT$ 700<small>依消費日匯率換算</small></span></div>
+            <div class="expense-row"><span class="expense-icon green"><i data-lucide="train-front" aria-hidden="true"></i></span><span class="expense-copy"><strong>演出交通</strong><small>11 月 18 日 · NOVA 台北場</small></span><span class="expense-value">− NT$ 320<small>交通</small></span></div>
+          </div>
+        </main>
+        <nav class="bottom-nav" aria-label="主要導覽">
+          <span class="nav-item"><i data-lucide="house" aria-hidden="true"></i><span>首頁</span></span>
+          <span class="nav-item"><i data-lucide="calendar-days" aria-hidden="true"></i><span>行程</span></span>
+          <span class="nav-item add"><span class="add-circle"><i data-lucide="plus" aria-hidden="true"></i></span><span>新增</span></span>
+          <span class="nav-item active"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i><span>統計</span></span>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase-stage" id="star-ai-panel" role="tabpanel" aria-labelledby="star-ai-tab" hidden>
+    <div class="device" aria-label="AI 個人紀錄查詢手機介面">
+      <div class="device-screen">
+        <div class="statusline"><span>9:41</span><span class="status-icons"><i data-lucide="signal" aria-hidden="true"></i><i data-lucide="wifi" aria-hidden="true"></i><i data-lucide="battery-full" aria-hidden="true"></i></span></div>
+        <header class="app-header"><div class="backline"><span class="icon-button" aria-label="返回"><i data-lucide="arrow-left" aria-hidden="true"></i></span><span class="brand-mark"><i data-lucide="sparkles" aria-hidden="true"></i></span><div><div class="brand-name">紀錄小幫手</div><div class="ai-status"><span class="status-dot"></span>根據你的個人紀錄</div></div></div><span class="icon-button" aria-label="對話選項"><i data-lucide="ellipsis" aria-hidden="true"></i></span></header>
+        <main class="screen-content">
+          <section class="ai-intro"><div class="ai-intro-head"><span class="ai-spark"><i data-lucide="sparkles" aria-hidden="true"></i></span><strong>你的追星紀錄，隨時都能問</strong></div><p>我會依照你保存的活動與支出回答，並附上相關紀錄方便查看。</p></section>
+          <p class="chat-label">今天 · 9:41</p>
+          <div class="chat-user">下一場活動的時間和地點是什麼？</div>
+          <div class="chat-assistant">
+            <div class="answer-label"><i data-lucide="sparkles" aria-hidden="true"></i>從你的行程找到</div>
+            <h3 class="answer-title">NOVA TOUR 2026 · 台北場</h3>
+            <p class="answer-body">活動在 12 月 20 日 19:30 開始，地點是台北流行音樂中心。你也設定了開演前的手機提醒。</p>
+            <div class="source-record"><i data-lucide="calendar-days" aria-hidden="true"></i><span><strong>NOVA 台北場</strong><small>活動紀錄 · 重要時程 2 筆</small></span><i class="tiny-icon" data-lucide="arrow-up-right" aria-hidden="true"></i></div>
+          </div>
+          <div class="suggestions"><span class="suggestion">本月追星花費多少？</span><span class="suggestion">下一個售票日是何時？</span><span class="suggestion">今年參加過哪些活動？</span></div>
+          <div class="composer"><span>詢問你的活動或支出…</span><span class="send-button" aria-label="送出問題"><i data-lucide="arrow-up" aria-hidden="true"></i></span></div>
+        </main>
+        <nav class="bottom-nav" aria-label="主要導覽">
+          <span class="nav-item"><i data-lucide="house" aria-hidden="true"></i><span>首頁</span></span>
+          <span class="nav-item"><i data-lucide="calendar-days" aria-hidden="true"></i><span>行程</span></span>
+          <span class="nav-item add"><span class="add-circle"><i data-lucide="plus" aria-hidden="true"></i></span><span>新增</span></span>
+          <span class="nav-item active"><i data-lucide="sparkles" aria-hidden="true"></i><span>AI 助理</span></span>
+        </nav>
+      </div>
+    </div>
+  </section>
+</div>
