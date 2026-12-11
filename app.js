@@ -2,7 +2,7 @@ import { store } from './store.js';
 import { exportCSV } from './mock-service.js';
 import { historyPage, attendanceForm } from './history.js';
 import { onUserChanged, signInWithGoogle, signOutGoogle } from './firebase-auth.js';
-import { askGemini, firebaseAiReady, firebaseAiSetupError } from './firebase-ai.js';
+import { askGemini, firebaseAiReady, firebaseAiSetupError } from './firebase-ai.js?v=ai-low-20261211-2';
 
 let authUser = null;
 
