@@ -4,13 +4,13 @@
 
 ## 本機啟動
 
-在此資料夾執行：
+先在 `firebase-config.js` 填入 Firebase Web app 的設定值，再於 Firebase Console 啟用 Authentication 的 Google 提供者，並把 `localhost` 與 `hsuyf.github.io` 加入 Authentication > Settings > Authorized domains。接著在此資料夾執行：
 
 ```powershell
 python -m http.server 4173
 ```
 
-瀏覽器開啟 `http://localhost:4173`，按「以 Google 帳號登入」進入示範資料。
+瀏覽器開啟 `http://localhost:4173`，按「以 Google 帳號登入」使用 Firebase Authentication 登入。GitHub Pages 的檔案更新後，該網站網址也必須列在 Firebase 的授權網域中。
 
 ## 主要操作
 
@@ -22,8 +22,18 @@ python -m http.server 4173
 - AI 助理模擬查詢本機活動與支出，可點開引用來源；查無紀錄會明確回覆。
 - 設定可編輯顯示名稱與畫面提醒、勾選 CSV 匯出類別，或重設本機示範資料。
 
+## Firebase AI 助理設定
+
+AI 助理使用 Firebase AI Logic 的 Gemini Developer API 與 `gemini-4-hydrogen`。首次使用時會先要求同意；送出的內容包含問題、最近 8 則對話、最多 60 筆活動／時程、100 筆支出與追蹤對象名稱，不包含備註或電子郵件。對話本身只留在目前頁面記憶體，活動和支出仍只存在瀏覽器本機。
+
+1. 在專案根目錄登入 Firebase CLI 並選定專案：`npx -y firebase-tools@latest login`，接著執行 `npx -y firebase-tools@latest use vendredi-a5957`。
+2. 執行 `npx -y firebase-tools@latest init ailogic`，依提示啟用 Firebase AI Logic 與 Gemini Developer API。
+3. 依照 [Firebase App Check 的 reCAPTCHA Enterprise 網頁設定](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider)，在 Google Cloud 為 `hsuyf.github.io` 建立 reCAPTCHA Enterprise 網站金鑰，並於 Firebase Console 的 **App Check** 將金鑰註冊給 Web app。
+4. 將網站金鑰填入 `firebase-config.js` 的 `firebaseAppCheckSiteKey`（上傳到 GitHub 根目錄時則是 `firebase-config.js`）。不要放入 App Check debug token。
+5. 部署更新後的靜態網站並在登入後開啟 AI 助理。
+
 ## 資料與服務界線
 
-`src/store.js` 封裝本機 `localStorage` 存取，記錄以目前示範使用者 ID 隔離；後續可替換為 Firestore repository。`src/mock-service.js` 提供模擬登入、個人紀錄查詢和 CSV 匯出。畫面與資料存取由 `src/app.js` 分開。此階段不呼叫 Firebase、Google OAuth 或外部 AI API。
+`firebase-auth.js` 使用 Firebase Authentication Google provider；`firebase-ai.js` 使用 Firebase AI Logic 呼叫 Gemini，並要求 App Check。`firebase-config.js` 存放 Firebase Web app 設定。`store.js` 將活動與支出存在本機 `localStorage`，依 Firebase UID 隔離；資料尚未同步至 Firestore。`mock-service.js` 僅提供 CSV 匯出。
 
 依最終規格，此版未加入自動匯率換算、預算、年報表、手機推播或 Cloud Functions。提醒只供畫面內查看；支出分析僅提供月統計。
