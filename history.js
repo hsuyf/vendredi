@@ -14,9 +14,11 @@ export function historyPage({ state, escapeHTML, fmtDate, eventTargets, section 
     const month = date ? fmtDate(date, { month: 'short' }) : '日期未設定';
     const year = date ? fmtDate(date, { year: 'numeric' }) : '';
     const time = schedule?.time || '';
+    const coverImage = event.coverImage || '';
     const note = (event.note || '').trim();
 
-    return `<button class="memory-ticket" type="button" data-open-event="${event.id}" aria-label="查看 ${escapeHTML(event.title)} 的參與紀錄">
+    return `<button class="memory-ticket" data-has-background="${coverImage ? 'true' : 'false'}" type="button" data-open-event="${event.id}" aria-label="查看 ${escapeHTML(event.title)} 的參與紀錄">
+      ${coverImage ? `<img class="ticket-background" src="${escapeHTML(coverImage)}" alt="">` : ''}
       <span class="ticket-stub">
         <span class="ticket-brand">STAR JOURNAL</span>
         <strong class="ticket-day">${escapeHTML(day)}</strong>
@@ -65,6 +67,7 @@ export function attendanceForm({ state, selectOptions, targetChecks, tagChecks }
       <div class="span-2"><label class="input-label">地點</label><input class="field" name="location" placeholder="場館或線上"></div>
       <div class="span-2"><label class="input-label">追蹤對象</label>${targetChecks(state)}</div>
       <div class="span-2"><label class="input-label">標籤</label>${tagChecks(state)}</div>
+      <div class="span-2 cover-upload"><label class="input-label">演唱會視覺圖（選填）</label><input class="field cover-input" type="file" name="coverImage" accept="image/*"><p class="muted small">上傳後會作為這張參與票券背景。圖片會縮小並保存在此瀏覽器，不會上傳到雲端。</p><div class="cover-preview" id="cover-preview"><span>尚未選擇圖片</span></div></div>
       <div class="span-2"><label class="input-label">備註</label><textarea class="textarea" name="note" placeholder="演出心得、座位或同行者等"></textarea></div>
     </div>`;
 }
