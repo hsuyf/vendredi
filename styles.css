@@ -41,3 +41,9 @@
 .ticket-stub-art:before,.ticket-stub-art:after{display:none}
 .ticket-stub-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:480px){.memory-ticket[data-has-background="true"]{grid-template-columns:91px minmax(0,1fr)}.memory-ticket[data-has-background="true"] .ticket-content{padding:12px 12px 10px}.memory-ticket[data-has-background="true"] .ticket-title{font-size:14px;margin:9px 0 7px}}
+
+/* Perforated ticket stub silhouette */
+.memory-ticket::before,.memory-ticket::after{position:absolute;z-index:3;left:112px;width:18px;height:18px;border-radius:50%;background:#f7f6fb;content:"";transform:translate(-50%,-50%);pointer-events:none}
+.memory-ticket::before{top:0}.memory-ticket::after{top:100%}
+.ticket-content{border-left:1px dashed #d8d0e2}
+@media(max-width:480px){.memory-ticket::before,.memory-ticket::after{left:91px}}
