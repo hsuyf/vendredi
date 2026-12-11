@@ -18,8 +18,8 @@ export function historyPage({ state, escapeHTML, fmtDate, eventTargets, section 
     const note = (event.note || '').trim();
 
     return `<button class="memory-ticket" data-has-background="${coverImage ? 'true' : 'false'}" type="button" data-open-event="${event.id}" aria-label="查看 ${escapeHTML(event.title)} 的參與紀錄">
-      ${coverImage ? `<span class="ticket-art"><img class="ticket-art-image" src="${escapeHTML(coverImage)}" alt=""><span class="ticket-art-label">LIVE ART</span></span>` : ''}
-      <span class="ticket-stub">
+      <span class="ticket-stub${coverImage ? ' ticket-stub-art' : ''}">
+        ${coverImage ? `<img class="ticket-stub-image" src="${escapeHTML(coverImage)}" alt="">` : ''}
         <span class="ticket-brand">STAR JOURNAL</span>
         <strong class="ticket-day">${escapeHTML(day)}</strong>
         <span class="ticket-month">${escapeHTML(month)} ${escapeHTML(year)}</span>
