@@ -6,3 +6,30 @@
 .history-table-wrap{overflow-x:auto}.history-table{min-width:760px}.history-table td{vertical-align:middle}.table-link{border:0;padding:0;background:none;color:var(--purple);font-weight:700;text-align:left}.table-link:hover{text-decoration:underline}
 @media(max-width:620px){.mobile-nav .nav-btn{font-size:8px}.history-table{min-width:700px}}
 .sidebar-bottom{margin-top:0}.nav-label{margin-bottom:4px}.nav-btn{padding:8px 10px}.account-card{padding-top:10px}}@media(min-width:901px) and (max-height:620px){.sidebar{padding-top:12px;padding-bottom:10px}.sidebar-scroll{gap:14px}.sidebar-bottom{margin-top:0}.account-card{margin-top:8px;padding-top:9px}.nav-btn{padding:8px 10px}.nav-label{margin-bottom:4px}}
+
+/* Attendance memory tickets */
+.ticket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.memory-ticket{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);min-height:190px;padding:0;overflow:hidden;border:1px solid #e9e4ee;border-radius:17px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 8px 22px #34285a0a;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.memory-ticket:hover{transform:translateY(-2px);border-color:#d8ceef;box-shadow:0 13px 28px #34285a14}
+.memory-ticket:focus-visible{outline:3px solid #b6a3ff;outline-offset:3px}
+.ticket-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:15px 10px;background:linear-gradient(155deg,#785bd2,#9a83df);color:#fff;text-align:center}
+.ticket-stub:before,.ticket-stub:after{position:absolute;right:-7px;width:14px;height:14px;border-radius:50%;background:#f7f6fb;content:""}
+.ticket-stub:before{top:-7px}.ticket-stub:after{bottom:-7px}
+.ticket-brand,.ticket-stub-label{font-size:8px;font-weight:700;letter-spacing:.13em;opacity:.8}
+.ticket-day{font-size:39px;line-height:1;letter-spacing:-.06em}
+.ticket-month{font-size:10px;font-weight:600}
+.ticket-time{margin-top:4px;padding:4px 8px;border-radius:99px;background:#ffffff26;font-size:10px}
+.ticket-stub-label{margin-top:8px}
+.ticket-content{display:flex;min-width:0;flex-direction:column;align-items:stretch;padding:16px 18px 13px}
+.ticket-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ticket-kind{background:#f2eff9;color:#766b8d}
+.ticket-status{flex:0 0 auto;color:#398166;font-size:10px;font-weight:700}
+.ticket-title{display:-webkit-box;overflow:hidden;margin:12px 0 10px;font-size:16px;line-height:1.35;overflow-wrap:anywhere;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.ticket-info{display:grid;gap:6px;color:#716b79;font-size:11px}
+.ticket-info-line{display:flex;min-width:0;align-items:center;gap:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ticket-info-icon{width:14px;flex:0 0 14px;color:var(--purple);text-align:center;font-size:14px}
+.ticket-note{display:-webkit-box;overflow:hidden;margin-top:9px;color:#928b99;font-size:10px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.ticket-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;color:var(--purple);font-size:10px;font-weight:700}
+.ticket-empty{padding:40px 20px;text-align:center}
+@media(max-width:760px){.ticket-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.memory-ticket{grid-template-columns:91px minmax(0,1fr);min-height:174px;border-radius:15px}.ticket-stub{padding:12px 7px}.ticket-day{font-size:33px}.ticket-content{padding:14px 13px 11px}.ticket-title{font-size:15px;margin:10px 0 8px}}
