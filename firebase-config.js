@@ -1,5 +1,4 @@
 // Firebase Console > Project settings > Your apps > Web app configuration.
-// Replace every placeholder with the Web app values for your Firebase project.
 export const firebaseConfig = {
   apiKey: "AIzaSyC3mX62oRoR1uqRoqp_hMEDAc3RuWMJbjg",
   authDomain: "vendredi-a5957.firebaseapp.com",
@@ -12,6 +11,5 @@ export const firebaseConfig = {
 export const hasFirebaseConfig = Object.values(firebaseConfig)
   .every(value => value && !value.startsWith("YOUR_"));
 
-// Create a reCAPTCHA Enterprise web key, register it in Firebase App Check,
-// then place its site key here. Never put an App Check debug token here.
-export const firebaseAppCheckSiteKey = "YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY";
+// Public reCAPTCHA Enterprise site key registered for hsuyf.github.io in App Check.
+export const firebaseAppCheckSiteKey = "6LeRzEQuAAAAAEE31FaKn5y9QgD8E6fYbrFgog17";
