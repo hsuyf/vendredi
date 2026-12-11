@@ -1,6 +1,6 @@
 import { store } from './store.js';
 import { exportCSV } from './mock-service.js';
-import { historyPage, attendanceForm } from './history.js';
+import { historyPage, attendanceForm } from './history.js?v=attendance-ticket-20261211-1';
 import { onUserChanged, signInWithGoogle, signOutGoogle } from './firebase-auth.js';
 import { askGemini, firebaseAiReady, firebaseAiSetupError } from './firebase-ai.js?v=ai-plain-text-20261211-2';
 
