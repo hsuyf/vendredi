@@ -4,34 +4,30 @@ export function historyPage({ state, escapeHTML, fmtDate, eventTargets, section 
   const query = (window.historySearch || '').trim().toLowerCase();
   const records = state.events
     .filter(event => event.participation === '已參加')
-    .filter(event => !query || `${event.title} ${event.type} ${event.location} ${eventTargets(event, state)} ${event.note || ''}`.toLowerCase().includes(query))
+    .filter(event => !query || `${event.title} ${event.type} ${event.location} ${eventTargets(event, state)} ${event.note || ''} ${event.seat || ''}`.toLowerCase().includes(query))
     .sort((a, b) => recordDate(b).localeCompare(recordDate(a)));
 
   const tickets = records.map(event => {
     const schedule = recordSchedule(event);
     const date = schedule?.date || '';
-    const day = date ? date.slice(8) : '—';
-    const month = date ? fmtDate(date, { month: 'short' }) : '日期未設定';
-    const year = date ? fmtDate(date, { year: 'numeric' }) : '';
+    const displayDate = date ? fmtDate(date, { year: 'numeric', month: 'short', day: 'numeric' }) : '日期未設定';
     const time = schedule?.time || '';
     const coverImage = event.coverImage || '';
+    const seat = (event.seat || '').trim();
     const note = (event.note || '').trim();
 
     return `<button class="memory-ticket" data-has-background="${coverImage ? 'true' : 'false'}" type="button" data-open-event="${event.id}" aria-label="查看 ${escapeHTML(event.title)} 的參與紀錄">
       <span class="ticket-stub${coverImage ? ' ticket-stub-art' : ''}">
-        ${coverImage ? `<img class="ticket-stub-image" src="${escapeHTML(coverImage)}" alt="">` : ''}
-        <span class="ticket-brand">STAR JOURNAL</span>
-        <strong class="ticket-day">${escapeHTML(day)}</strong>
-        <span class="ticket-month">${escapeHTML(month)} ${escapeHTML(year)}</span>
-        <span class="ticket-time">${escapeHTML(time || '活動紀念')}</span>
-        <span class="ticket-stub-label">ATTENDED</span>
+        ${coverImage ? `<img class="ticket-stub-image" src="${escapeHTML(coverImage)}" alt="">` : '<span class="ticket-stub-label">ATTENDED</span>'}
       </span>
       <span class="ticket-content">
         <span class="ticket-topline"><span class="tag ticket-kind">${escapeHTML(event.type)}</span><span class="ticket-status">✓ 已參加</span></span>
         <strong class="ticket-title">${escapeHTML(event.title)}</strong>
         <span class="ticket-info">
+          <span class="ticket-info-line"><span class="ticket-info-icon">◷</span>${escapeHTML(`${displayDate}${time ? ` · ${time}` : ''}`)}</span>
           <span class="ticket-info-line"><span class="ticket-info-icon">⌖</span>${escapeHTML(event.location || '地點未設定')}</span>
           <span class="ticket-info-line"><span class="ticket-info-icon">☆</span>${escapeHTML(eventTargets(event, state))}</span>
+          ${seat ? `<span class="ticket-info-line"><span class="ticket-info-icon">▣</span>${escapeHTML(seat)}</span>` : ''}
         </span>
         ${note ? `<span class="ticket-note">${escapeHTML(note)}</span>` : ''}
         <span class="ticket-footer">打開活動紀錄 <span aria-hidden="true">↗</span></span>
@@ -63,6 +59,7 @@ export function attendanceForm({ state, selectOptions, targetChecks, tagChecks }
       <div><label class="input-label">活動類型</label><select class="select" name="type">${selectOptions(['演唱會','見面會','簽售','專輯／回歸','周邊販售','旅程','其他'],'演唱會')}</select></div>
       <div><label class="input-label">活動日期</label><input class="field" type="date" name="attendanceDate" required value="${todayInTaipei()}"></div>
       <div><label class="input-label">活動時間（選填）</label><input class="field" type="time" name="attendanceTime"></div>
+      <div><label class="input-label">座位（選填）</label><input class="field" name="seat" placeholder="例如：A 區 12 排 8 號"></div>
       <div><label class="input-label">票券狀態</label><select class="select" name="ticket">${selectOptions(['未開賣','待購票','已購票','未購票','不適用'],'已購票')}</select></div>
       <div class="span-2"><label class="input-label">地點</label><input class="field" name="location" placeholder="場館或線上"></div>
       <div class="span-2"><label class="input-label">追蹤對象</label>${targetChecks(state)}</div>

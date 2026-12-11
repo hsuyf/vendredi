@@ -36,17 +36,8 @@
 
 /* User supplied event artwork */
 .cover-upload{margin-top:3px}.cover-input{width:100%;max-width:100%}.cover-preview{display:grid;min-height:72px;max-height:180px;place-items:center;overflow:hidden;border:1px dashed #d9d2e3;border-radius:12px;background:#faf9fc;color:var(--muted);font-size:11px}.cover-preview img{display:block;width:100%;max-height:180px;object-fit:cover}.cover-remove{display:flex;align-items:center;gap:7px;margin-top:10px;color:var(--muted);font-size:11px}.cover-remove input{accent-color:var(--purple)}
-.memory-ticket[data-has-background="true"] .ticket-background{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:.32;filter:saturate(.8)}.memory-ticket[data-has-background="true"]:before{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#fff0 0 112px,#ffffffe8 112px);content:"";pointer-events:none}.memory-ticket[data-has-background="true"] .ticket-stub,.memory-ticket[data-has-background="true"] .ticket-content{z-index:1}.memory-ticket[data-has-background="true"] .ticket-content{background:#ffffffd9;backdrop-filter:blur(4px)}
-
-/* Make uploaded concert artwork the ticket stub */
-.memory-ticket[data-has-background="true"]{grid-template-columns:128px minmax(0,1fr);background:#fff}
-.memory-ticket[data-has-background="true"]:before{display:none}
-.memory-ticket[data-has-background="true"] .ticket-content{z-index:1;background:#fff;backdrop-filter:none}
-.ticket-stub-art{overflow:hidden;background:#332946}
-.ticket-stub-art:before{display:none}
-.ticket-stub-art:after{inset:0;right:auto;bottom:auto;width:auto;height:auto;border-radius:0;background:linear-gradient(180deg,#20193038,#20193014 35%,#201930c9 100%);content:"";pointer-events:none}
-.ticket-stub-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
-.ticket-stub-art .ticket-brand,.ticket-stub-art .ticket-day,.ticket-stub-art .ticket-month,.ticket-stub-art .ticket-time,.ticket-stub-art .ticket-stub-label{position:relative;z-index:1;text-shadow:0 1px 4px #0009}
-.ticket-stub-art .ticket-day{padding:4px 7px;border-radius:9px;background:#241d35a6}
-.ticket-stub-art .ticket-time{background:#241d35b8}
-@media(max-width:480px){.memory-ticket[data-has-background="true"]{grid-template-columns:94px minmax(0,1fr)}.memory-ticket[data-has-background="true"] .ticket-content{padding:12px 12px 10px}.memory-ticket[data-has-background="true"] .ticket-title{font-size:14px;margin:9px 0 7px}.memory-ticket[data-has-background="true"] .ticket-day{font-size:31px}}
+.memory-ticket[data-has-background="true"]{grid-template-columns:112px minmax(0,1fr)}
+.ticket-stub-art{overflow:hidden;padding:0;background:#332946}
+.ticket-stub-art:before,.ticket-stub-art:after{display:none}
+.ticket-stub-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:480px){.memory-ticket[data-has-background="true"]{grid-template-columns:91px minmax(0,1fr)}.memory-ticket[data-has-background="true"] .ticket-content{padding:12px 12px 10px}.memory-ticket[data-has-background="true"] .ticket-title{font-size:14px;margin:9px 0 7px}}
