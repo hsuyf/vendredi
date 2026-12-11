@@ -1,4 +1,4 @@
-const KEY = 'startrail.mock.v1';
+const KEY_PREFIX = 'startrail.user.v1.';
 const seed = {
   profile: { id: 'demo-user', name: '星友', email: 'starfriend@example.test', timezone: 'Asia/Taipei', reminders: true },
   targets: [
@@ -23,17 +23,27 @@ const seed = {
 };
 
 function copy(value) { return JSON.parse(JSON.stringify(value)); }
+let currentUid = 'demo-user';
 function read() {
-  try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved?.profile?.id) return saved; } catch { /* use seed */ }
-  localStorage.setItem(KEY, JSON.stringify(seed)); return copy(seed);
+  const key = KEY_PREFIX + currentUid;
+  try { const saved = JSON.parse(localStorage.getItem(key)); if (saved?.profile?.id) return saved; } catch { /* use seed */ }
+  const initial = copy(seed);
+  initial.profile.id = currentUid;
+  localStorage.setItem(key, JSON.stringify(initial)); return initial;
 }
 let state = read();
 const listeners = new Set();
-function persist() { localStorage.setItem(KEY, JSON.stringify(state)); listeners.forEach(fn => fn(copy(state))); }
+function persist() { localStorage.setItem(KEY_PREFIX + currentUid, JSON.stringify(state)); listeners.forEach(fn => fn(copy(state))); }
 function owned(collection, id) { return state[collection].find(row => row.id === id && (!row.ownerId || row.ownerId === state.profile.id)); }
 function withOwner(value) { return { ...value, ownerId: state.profile.id }; }
 export const store = {
   getState: () => copy(state),
+  setUser(user) {
+    currentUid = user.uid;
+    state = read();
+    state.profile = { ...state.profile, id: user.uid, name: user.displayName || state.profile.name, email: user.email || '' };
+    persist();
+  },
   subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   addTarget(value) { const row = withOwner({ ...value, id: crypto.randomUUID() }); state.targets.push(row); persist(); return row; },
   updateTarget(id, patch) { const row = owned('targets', id); if (!row) return false; Object.assign(row, patch); persist(); return true; },
@@ -45,5 +55,5 @@ export const store = {
   addTag(tag) { if (tag && !state.tags.includes(tag)) { state.tags.push(tag); persist(); } },
   replaceTag(oldTag, newTag) { if (!newTag || state.tags.includes(newTag)) return; state.tags = state.tags.map(t => t === oldTag ? newTag : t); [...state.targets, ...state.events].forEach(row => { row.tags = (row.tags || []).map(t => t === oldTag ? newTag : t); }); persist(); },
   deleteTag(tag) { state.tags = state.tags.filter(t => t !== tag); [...state.targets, ...state.events].forEach(row => { row.tags = (row.tags || []).filter(t => t !== tag); }); persist(); },
-  deleteProfile() { localStorage.removeItem(KEY); state = copy({ ...seed, profile: { ...seed.profile, name: '星友' } }); localStorage.setItem(KEY, JSON.stringify(state)); persist(); }
+  deleteProfile() { localStorage.removeItem(KEY_PREFIX + currentUid); state = copy({ ...seed, profile: { ...seed.profile, id: currentUid, name: '星友' } }); persist(); }
 };

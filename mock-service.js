@@ -1,7 +1,6 @@
 import { store } from './store.js';
 
 export const mockService = {
-  async signIn() { await new Promise(r => setTimeout(r, 180)); return store.getState().profile; },
   async answer(question) {
     await new Promise(r => setTimeout(r, 320));
     const { events, expenses, targets } = store.getState();
