@@ -25,7 +25,7 @@ if (initialized && firebaseApp && firebaseAppCheckSiteKey &&
       generationConfig: {
         temperature: 0.35,
         maxOutputTokens: 900,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        thinkingConfig: { thinkingLevel: 'LOW' },
       },
     });
   } catch (error) {
