@@ -4,34 +4,54 @@ export function historyPage({ state, escapeHTML, fmtDate, eventTargets, section 
   const query = (window.historySearch || '').trim().toLowerCase();
   const records = state.events
     .filter(event => event.participation === '已參加')
-    .filter(event => !query || `${event.title} ${event.type} ${event.location} ${eventTargets(event, state)} ${event.note}`.toLowerCase().includes(query))
+    .filter(event => !query || `${event.title} ${event.type} ${event.location} ${eventTargets(event, state)} ${event.note || ''}`.toLowerCase().includes(query))
     .sort((a, b) => recordDate(b).localeCompare(recordDate(a)));
 
-  const rows = records.map(event => {
-    const date = recordDate(event);
-    return `<tr>
-      <td>${date ? fmtDate(date, { year: 'numeric', month: 'short', day: 'numeric' }) : '—'}</td>
-      <td><button class="table-link" data-open-event="${event.id}">${escapeHTML(event.title)}</button></td>
-      <td>${escapeHTML(event.type)}</td>
-      <td>${escapeHTML(eventTargets(event, state))}</td>
-      <td>${escapeHTML(event.location || '—')}</td>
-      <td>${escapeHTML(event.note || '—')}</td>
-      <td><button class="soft-btn" data-open-event="${event.id}">查看</button></td>
-    </tr>`;
+  const tickets = records.map(event => {
+    const schedule = recordSchedule(event);
+    const date = schedule?.date || '';
+    const day = date ? date.slice(8) : '—';
+    const month = date ? fmtDate(date, { month: 'short' }) : '日期未設定';
+    const year = date ? fmtDate(date, { year: 'numeric' }) : '';
+    const time = schedule?.time || '';
+    const note = (event.note || '').trim();
+
+    return `<button class="memory-ticket" type="button" data-open-event="${event.id}" aria-label="查看 ${escapeHTML(event.title)} 的參與紀錄">
+      <span class="ticket-stub">
+        <span class="ticket-brand">STAR JOURNAL</span>
+        <strong class="ticket-day">${escapeHTML(day)}</strong>
+        <span class="ticket-month">${escapeHTML(month)} ${escapeHTML(year)}</span>
+        <span class="ticket-time">${escapeHTML(time || '活動紀念')}</span>
+        <span class="ticket-stub-label">ATTENDED</span>
+      </span>
+      <span class="ticket-content">
+        <span class="ticket-topline"><span class="tag ticket-kind">${escapeHTML(event.type)}</span><span class="ticket-status">✓ 已參加</span></span>
+        <strong class="ticket-title">${escapeHTML(event.title)}</strong>
+        <span class="ticket-info">
+          <span class="ticket-info-line"><span class="ticket-info-icon">⌖</span>${escapeHTML(event.location || '地點未設定')}</span>
+          <span class="ticket-info-line"><span class="ticket-info-icon">☆</span>${escapeHTML(eventTargets(event, state))}</span>
+        </span>
+        ${note ? `<span class="ticket-note">${escapeHTML(note)}</span>` : ''}
+        <span class="ticket-footer">打開活動紀錄 <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>`;
   }).join('');
 
-  const empty = query ? '沒有符合的參與紀錄' : '尚無參與紀錄。新增一筆已參加的演出或活動後，會顯示在這張表格。';
-  return `<div class="page-head"><div><p class="eyebrow">ATTENDANCE JOURNAL</p><h1>參與紀錄</h1><p>記下並查閱已參加的演出與活動。</p></div><button class="primary-btn" data-action="add-attendance">＋ 新增參與紀錄</button></div>
-    <section class="card">${section('已參與活動', `<span class="tag">${records.length} 筆紀錄</span>`)}
+  const empty = query ? '沒有符合的參與紀錄' : '尚無參與紀錄。新增一筆已參加的演出或活動後，票券會收藏在這裡。';
+  return `<div class="page-head"><div><p class="eyebrow">ATTENDANCE JOURNAL</p><h1>參與紀錄</h1><p>把每場演出與活動，收藏成一張張回憶票券。</p></div><button class="primary-btn" data-action="add-attendance">＋ 新增參與紀錄</button></div>
+    <section class="card">${section('已參與活動', `<span class="tag">${records.length} 張票券</span>`)}
       <div class="toolbar"><input class="field" id="history-search" placeholder="搜尋活動、對象或地點" value="${escapeHTML(window.historySearch || '')}"></div>
-      <div class="history-table-wrap"><table class="table history-table"><thead><tr><th>活動日期</th><th>演出／活動</th><th>類型</th><th>追蹤對象</th><th>地點</th><th>備註</th><th></th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="7"><div class="empty">${empty}</div></td></tr>`}</tbody></table></div>
+      ${tickets ? `<div class="ticket-grid">${tickets}</div>` : `<div class="empty ticket-empty">${empty}</div>`}
     </section>`;
 }
 
+function recordSchedule(event) {
+  const schedules = [...(event.schedules || [])].sort((a, b) => a.date.localeCompare(b.date));
+  return schedules.find(item => item.type === '活動日期' || item.type === '演出開始') || schedules[0] || null;
+}
+
 function recordDate(event) {
-  const schedules = [...event.schedules].sort((a, b) => a.date.localeCompare(b.date));
-  return schedules.find(item => item.type === '活動日期' || item.type === '演出開始')?.date || schedules[0]?.date || '';
+  return recordSchedule(event)?.date || '';
 }
 
 export function attendanceForm({ state, selectOptions, targetChecks, tagChecks }) {
