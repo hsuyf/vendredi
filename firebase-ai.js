@@ -7,7 +7,7 @@ let setupError = '';
 if (initialized && firebaseApp && firebaseAppCheckSiteKey &&
     !firebaseAppCheckSiteKey.startsWith('YOUR_')) {
   try {
-    const [{ getAI, getGenerativeModel, GoogleAIBackend },
+    const [{ getAI, getGenerativeModel, GoogleAIBackend, ThinkingLevel },
       { initializeAppCheck, ReCaptchaEnterpriseProvider }] = await Promise.all([
       import('https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js'),
       import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js'),
@@ -22,7 +22,11 @@ if (initialized && firebaseApp && firebaseAppCheckSiteKey &&
     });
     model = getGenerativeModel(ai, {
       model: 'gemini-4-hydrogen',
-      generationConfig: { temperature: 0.35, maxOutputTokens: 900 },
+      generationConfig: {
+        temperature: 0.35,
+        maxOutputTokens: 900,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+      },
     });
   } catch (error) {
     setupError = error.message || 'Firebase AI Logic 初始化失敗。';
