@@ -157,7 +157,7 @@ function localFallback(question, state, reason) {
 
 export async function askGemini(question, state, previousMessages = []) {
   const localAnswer = localRecordAnswer(question, state);
-  if (localAnswer) return localAnswer + '\n\n（依本機紀錄整理，不會消耗 Gemini 額度。）';
+  if (localAnswer) return localAnswer;
   if (!model) return localFallback(question, state, setupError || '雲端 AI 尚未完成設定。');
 
   const context = JSON.stringify(contextFor(state));
