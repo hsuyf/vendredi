@@ -47,3 +47,6 @@
 .memory-ticket::before{top:0}.memory-ticket::after{top:100%}
 .ticket-content{border-left:1px dashed #d8d0e2}
 @media(max-width:480px){.memory-ticket::before,.memory-ticket::after{left:91px}}
+
+/* Delete controls for user-created records */
+.record-actions{display:flex;flex:0 0 auto;align-items:center;gap:6px}.delete-icon{color:#b44e4e;background:#fff;border-color:#f0d8d8}.delete-icon:hover{background:#fff1f0;border-color:#e9b8b5}.schedule-field-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.schedule-field .divider{margin:18px 0 9px}.schedule-field-head .icon-btn{height:30px;width:30px}

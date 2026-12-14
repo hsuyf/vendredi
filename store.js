@@ -47,13 +47,17 @@ export const store = {
   subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   addTarget(value) { const row = withOwner({ ...value, id: crypto.randomUUID() }); state.targets.push(row); persist(); return row; },
   updateTarget(id, patch) { const row = owned('targets', id); if (!row) return false; Object.assign(row, patch); persist(); return true; },
+  deleteTarget(id) { if (!owned('targets', id)) return false; state.targets = state.targets.filter(x => x.id !== id); [...state.events, ...state.expenses].forEach(x => { x.targetIds = (x.targetIds || []).filter(targetId => targetId !== id); }); persist(); return true; },
   addEvent(value) { const row = withOwner({ ...value, id: crypto.randomUUID(), schedules: (value.schedules || []).map(s => ({ ...s, id: crypto.randomUUID() })) }); state.events.push(row); persist(); return row; },
   updateEvent(id, patch) { const row = owned('events', id); if (!row) return false; Object.assign(row, patch); persist(); return true; },
+  deleteEvent(id) { if (!owned('events', id)) return false; state.events = state.events.filter(x => x.id !== id); state.expenses.forEach(x => { if (x.eventId === id) x.eventId = ''; }); persist(); return true; },
   addSchedule(eventId, value) { const row = owned('events', eventId); if (!row) return false; row.schedules.push({ ...value, id: crypto.randomUUID() }); persist(); return true; },
+  deleteSchedule(eventId, scheduleId) { const row = owned('events', eventId); if (!row) return false; const next = row.schedules.filter(x => x.id !== scheduleId); if (next.length === row.schedules.length) return false; row.schedules = next; persist(); return true; },
   addExpense(value) { const row = withOwner({ ...value, id: crypto.randomUUID() }); state.expenses.push(row); persist(); return row; },
+  deleteExpense(id) { if (!owned('expenses', id)) return false; state.expenses = state.expenses.filter(x => x.id !== id); persist(); return true; },
   updateProfile(patch) { state.profile = { ...state.profile, ...patch }; persist(); },
   addTag(tag) { if (tag && !state.tags.includes(tag)) { state.tags.push(tag); persist(); } },
   replaceTag(oldTag, newTag) { if (!newTag || state.tags.includes(newTag)) return; state.tags = state.tags.map(t => t === oldTag ? newTag : t); [...state.targets, ...state.events].forEach(row => { row.tags = (row.tags || []).map(t => t === oldTag ? newTag : t); }); persist(); },
-  deleteTag(tag) { state.tags = state.tags.filter(t => t !== tag); [...state.targets, ...state.events].forEach(row => { row.tags = (row.tags || []).filter(t => t !== tag); }); persist(); },
+  deleteTag(tag) { state.tags = state.tags.filter(t => t !== tag); [...state.targets, ...state.events].forEach(row => { row.tags = (row.tags || []).filter(t => t !== tag); }); persist(); return true; },
   deleteProfile() { localStorage.removeItem(KEY_PREFIX + currentUid); state = copy({ ...seed, profile: { ...seed.profile, id: currentUid, name: '星友' } }); persist(); }
 };
