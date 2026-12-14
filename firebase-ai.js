@@ -156,7 +156,9 @@ function localFallback(question, state, reason) {
 }
 
 export async function askGemini(question, state, previousMessages = []) {
-  if (!model) throw new Error(setupError || 'AI 助理尚未完成 Firebase 設定。');
+  const localAnswer = localRecordAnswer(question, state);
+  if (localAnswer) return localAnswer + '\n\n（依本機紀錄整理，不會消耗 Gemini 額度。）';
+  if (!model) return localFallback(question, state, setupError || '雲端 AI 尚未完成設定。');
 
   const context = JSON.stringify(contextFor(state));
   const currentDateTime = new Intl.DateTimeFormat('sv-SE', {
@@ -185,6 +187,14 @@ export async function askGemini(question, state, previousMessages = []) {
       parts: [{ text: message.text }],
     })),
   ];
-  const result = await model.startChat({ history }).sendMessage(question);
-  return result.response.text();
+  try {
+    const result = await model.startChat({ history }).sendMessage(question);
+    return result.response.text();
+  } catch (error) {
+    const detail = String(error?.message || error || '');
+    if (/429|quota|RESOURCE_EXHAUSTED|rate.?limit|requests per day/i.test(detail)) {
+      return localFallback(question, state, 'Gemini 今日免費額度已用完。');
+    }
+    return localFallback(question, state, '雲端 AI 暫時無法連線，請稍後再試。');
+  }
 }
