@@ -1,8 +1,8 @@
 import { store } from './store.js';
 import { exportCSV } from './mock-service.js';
 import { historyPage, attendanceForm } from './history.js?v=attendance-ticket-seat-20261211-4';
-import { onUserChanged, signInWithGoogle, signOutGoogle } from './firebase-auth.js';
-import { askGemini, firebaseAiReady, firebaseAiSetupError } from './firebase-ai.js?v=ai-plain-text-20261211-2';
+import { onUserChanged, signInWithGoogle, signOutGoogle } from './firebase-auth.js?v=ai-sdk-20261215-1';
+import { askGemini, firebaseAiReady, firebaseAiSetupError } from './firebase-ai.js?v=ai-sdk-20261215-1';
 
 let authUser = null;
 

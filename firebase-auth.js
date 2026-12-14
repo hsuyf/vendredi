@@ -8,8 +8,8 @@ if (hasFirebaseConfig) {
   try {
     const [{ initializeApp }, { getAuth, GoogleAuthProvider, onAuthStateChanged,
       signInWithPopup, signOut }] = await Promise.all([
-      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js'),
     ]);
     firebaseApp = initializeApp(firebaseConfig);
     auth = getAuth(firebaseApp);

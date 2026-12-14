@@ -7,10 +7,10 @@ let setupError = '';
 if (initialized && firebaseApp && firebaseAppCheckSiteKey &&
     !firebaseAppCheckSiteKey.startsWith('YOUR_')) {
   try {
-    const [{ getAI, getGenerativeModel, GoogleAIBackend },
+    const [{ getAI, getGenerativeModel, GoogleAIBackend, ThinkingLevel },
       { initializeAppCheck, ReCaptchaEnterpriseProvider }] = await Promise.all([
-      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js'),
-      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js'),
+      import('https://www.gstatic.com/firebasejs/13.3.0/firebase-ai.js'),
+      import('https://www.gstatic.com/firebasejs/13.3.0/firebase-app-check.js'),
     ]);
     initializeAppCheck(firebaseApp, {
       provider: new ReCaptchaEnterpriseProvider(firebaseAppCheckSiteKey),
@@ -25,7 +25,7 @@ if (initialized && firebaseApp && firebaseAppCheckSiteKey &&
       generationConfig: {
         temperature: 0.35,
         maxOutputTokens: 900,
-        thinkingConfig: { thinkingLevel: 'LOW' },
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       },
     });
   } catch (error) {
